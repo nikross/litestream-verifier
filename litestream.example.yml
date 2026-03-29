@@ -1,0 +1,21 @@
+# Example — REPLICAS=/data/data.db:db,/data/auxiliary.db:logs
+# Or with a longer S3 prefix: /data/data.db:backups/db
+
+access-key-id: ${S3_ACCESS_KEY_ID}
+secret-access-key: ${S3_SECRET_ACCESS_KEY}
+
+dbs:
+  - path: /data/data.db
+    replicas:
+      - type: s3
+        bucket: "${S3_BUCKET}"
+        path: db
+        endpoint: "${S3_ENDPOINT}"
+        region: "${S3_REGION}"
+  - path: /data/auxiliary.db
+    replicas:
+      - type: s3
+        bucket: "${S3_BUCKET}"
+        path: logs
+        endpoint: "${S3_ENDPOINT}"
+        region: "${S3_REGION}"
