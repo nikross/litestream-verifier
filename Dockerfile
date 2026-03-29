@@ -1,7 +1,7 @@
 # Litestream + sqlite3 + curl + supercronic (cron for containers)
 FROM alpine:3.20
 
-RUN apk add --no-cache ca-certificates sqlite tini bash curl yq
+RUN apk add --no-cache ca-certificates sqlite bash curl yq
 
 ARG LITESTREAM_VERSION=0.5.10
 ARG SUPERCRONIC_VERSION=0.2.33
@@ -31,5 +31,5 @@ RUN mkdir -p /config
 
 ENV LITESTREAM_CONFIG=/config/litestream.yml
 
-ENTRYPOINT ["/sbin/tini", "--", "/usr/local/bin/entrypoint.sh"]
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 CMD ["/usr/local/bin/supercronic", "/etc/crontab"]
